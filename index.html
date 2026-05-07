@@ -74,6 +74,7 @@ thead th:first-child {
 }
 tbody td, thead th { padding:8px 12px; border-bottom:1px solid #e8dcc1; text-align:center; } 
 tbody td:first-child, thead th:first-child { text-align:left; width:100%; }
+tbody td:nth-child(2) { font-weight:550; }
 tbody td.distinct::after { content:"*"; }
 tbody td.distinct::before { content:"*"; color:transparent; }
 tbody tr:nth-child(even) { background:#fbf3e9; }
@@ -1123,29 +1124,6 @@ const nestedItems = {
       itemDefault({ name: "Bug-Figur", alt: ["Schiffsausbau"], counts: { DRidN: 1 } }),
       itemDefault({ name: "Zweiter Mast", alt: ["Schiffsausbau"], counts: { DRidN: 1 } }),
     ],
-    "Bauernplättchen etc." : {
-      "" : [
-        itemDefault({ name: "Agren", counts: { GdK: 1, HaE: 1 }, images: { GdK: { src: "Bilder/App/Agren.png" }, HaE: { src: noImage } } }),
-      ],
-      "Azturia" : [
-        itemDefault({ name: "Azturia „Stärkepunkte +1“", counts: { DfL: 1 }, images: { DfL: { src: "Bilder/Azturia.png", caption: "Azturia" } } }),
-        itemDefault({ name: "Azturia „Stärkepunkte +2“", counts: { DfL: 2 }, images: { DfL: { src: "Bilder/Azturia.png", caption: "Azturia" } } }),
-        itemDefault({ name: "Azturia „Stärkepunkte +3“", counts: { DfL: 1 }, images: { DfL: { src: "Bilder/Azturia.png", caption: "Azturia" } } }),
-      ],
-      "Schildplättchen" : {
-        "" : [
-          itemDefault({ name: "Steppenvolk", counts: { DfL: 1 } }),
-        ],
-        "Bauernplättchen" : [
-          itemDefault({ name: "Bauer (männlich)", alt: ["männliches Bauernplättchen", "Holzarbeiter"], counts: { BiBo: 2, DlH: 3, DLvA: 2, GdK: 3, HaE: 1 }, images: { BiBo: { caption: "Bauernplättchen" }, DlH: { src: "Bilder/Bauer_maennlich_DlH.png", caption: "Bauernplättchen" }, DLvA: { caption: "Bauernplättchen" }, GdK: { src: noImage, caption: "Bauer" }, HaE: { src: noImage, caption: "Bauer" } } }),
-          itemDefault({ name: "Bauer (weiblich)", alt: ["weibliches Bauernplättchen"], counts: { BiBo: 2, DlH: 3, DLvA: 2, GdK: 1, HaE: 1 }, images: { BiBo: { caption: "Bauernplättchen" }, DlH: { src: "Bilder/Bauer_weiblich_DlH.png", caption: "Bauernplättchen" }, DLvA: { caption: "Bauernplättchen" }, GdK: { src: noImage, caption: "Bauer" }, HaE: { src: noImage, caption: "Bauer" } } }),
-        ],
-        "Iquarplättchen" : [
-          itemDefault({ name: "Iquar (männlich)", alt: ["männliches Iquarplättchen"], counts: { DeK: 1, DfL: 1 }, images: { DeK: { src: noImage, caption: "Iquar" }, DfL: { caption: "Iquar / Schildplättchen" } } }),
-          itemDefault({ name: "Iquar (weiblich)", alt: ["weibliches Iquarplättchen"], counts: { DeK: 1, DfL: 1 }, images: { DeK: { src: noImage, caption: "Iquar" }, DfL: { caption: "Iquar / Schildplättchen" } } }),
-        ],
-      },
-    },
     "Beuteplättchen" : {
       "" : [
         itemBootyToken({ counts: { AdH: 1 } }, "Doppelaxt"),
@@ -1827,6 +1805,29 @@ const nestedItems = {
       itemDefault({ name: "Ortsplättchen (42)", counts: { DZ: 1 }, images: { DZ: { caption: "Ortsplättchen" } } }),
       itemDefault({ name: "Ortsplättchen (67)", counts: { DZ: 1 }, images: { DZ: { caption: "Ortsplättchen" } } }),
     ],
+    "Schildplättchen etc." : {
+      "" : [
+        itemDefault({ name: "Agren", counts: { GdK: 1, HaE: 1 }, images: { GdK: { src: "Bilder/App/Agren.png" }, HaE: { src: noImage } } }),
+      ],
+      "Azturia" : [
+        itemDefault({ name: "Azturia „Stärkepunkte +1“", counts: { DfL: 1 }, images: { DfL: { src: "Bilder/Azturia.png", caption: "Azturia" } } }),
+        itemDefault({ name: "Azturia „Stärkepunkte +2“", counts: { DfL: 2 }, images: { DfL: { src: "Bilder/Azturia.png", caption: "Azturia" } } }),
+        itemDefault({ name: "Azturia „Stärkepunkte +3“", counts: { DfL: 1 }, images: { DfL: { src: "Bilder/Azturia.png", caption: "Azturia" } } }),
+      ],
+      "Schildplättchen" : {
+        "" : [
+          itemDefault({ name: "Steppenvolk", counts: { DfL: 1 } }),
+        ],
+        "Bauernplättchen" : [
+          itemDefault({ name: "Bauer (männlich)", alt: ["männliches Bauernplättchen", "Holzarbeiter"], counts: { BiBo: 2, DlH: 3, DLvA: 2, GdK: 3, HaE: 1 }, images: { BiBo: { caption: "Bauernplättchen" }, DlH: { src: "Bilder/Bauer_maennlich_DlH.png", caption: "Bauernplättchen" }, DLvA: { caption: "Bauernplättchen" }, GdK: { src: noImage, caption: "Bauer" }, HaE: { src: noImage, caption: "Bauer" } } }),
+          itemDefault({ name: "Bauer (weiblich)", alt: ["weibliches Bauernplättchen"], counts: { BiBo: 2, DlH: 3, DLvA: 2, GdK: 1, HaE: 1 }, images: { BiBo: { caption: "Bauernplättchen" }, DlH: { src: "Bilder/Bauer_weiblich_DlH.png", caption: "Bauernplättchen" }, DLvA: { caption: "Bauernplättchen" }, GdK: { src: noImage, caption: "Bauer" }, HaE: { src: noImage, caption: "Bauer" } } }),
+        ],
+        "Iquarplättchen" : [
+          itemDefault({ name: "Iquar (männlich)", alt: ["männliches Iquarplättchen"], counts: { DeK: 1, DfL: 1 }, images: { DeK: { src: noImage, caption: "Iquar" }, DfL: { caption: "Iquar / Schildplättchen" } } }),
+          itemDefault({ name: "Iquar (weiblich)", alt: ["weibliches Iquarplättchen"], counts: { DeK: 1, DfL: 1 }, images: { DeK: { src: noImage, caption: "Iquar" }, DfL: { caption: "Iquar / Schildplättchen" } } }),
+        ],
+      },
+    },
     "Spielplanüberleger" : {
       "" : [
         itemDefault({ name: "Dämmerung-Feld", counts: { DZ: 1 } }),
@@ -2225,11 +2226,17 @@ function buildTree(obj, level = 0, parentId = "root", enabledExp = [], parentPat
     trCat.dataset.level = String(level);
     trCat.dataset.parent = parentId;
 
+    // Gesamt-Spalte
+    const td = document.createElement("td");
+    td.textContent = "";
+    trCat.appendChild(td);
+
     // leere Zellen für die Spalten (werden später durch updateCategoryCells gefüllt)
     enabledExp.forEach(_ => {
       const td = document.createElement("td");
       td.classList.remove("distinct");
-      td.textContent = ""; td.style.cursor = "default";
+      td.textContent = "";
+      td.style.cursor = "default";
       trCat.appendChild(td);
     });
 
@@ -2254,6 +2261,32 @@ function buildTree(obj, level = 0, parentId = "root", enabledExp = [], parentPat
       trItem.dataset.path = thisPathArr.concat(item.id || item.name).join("|");
       trItem.dataset.level = String(level + 1);
       trItem.dataset.parent = category;
+
+      // Gesamt-Spalte
+      const tdTotal = document.createElement("td");
+      let total = 0;
+      let hasDistinct = false;
+      let hasVisibleValue = false;
+      enabledExp.forEach(code => {
+        const val = item.counts[code] ?? 0;
+        if (Number.isNaN(val)) {
+          hasVisibleValue = true;
+        }
+        else if (val > 0) {
+          total += val;
+          hasVisibleValue = true;
+        }
+        if (item.distinct[code]) {
+          hasDistinct = true;
+        }
+      });
+      if (hasVisibleValue) {
+        tdTotal.textContent = total > 0 ? total : "?";
+        if (hasDistinct) {
+          tdTotal.classList.add("distinct");
+        }
+      }
+      trItem.appendChild(tdTotal);
 
       enabledExp.forEach(code => {
         const val = item.counts[code] ?? 0;
@@ -2367,10 +2400,39 @@ function updateCategoryCells(){
 
     // Fülle / leere die tds der Kategorie-Zeile
     const tds = row.querySelectorAll("td");
-    // tds[0] ist die Kategorie-Beschriftung
-    for (let colIdx = 1; colIdx < tds.length; colIdx++) {
+
+    // Gesamt-Spalte
+    let total = 0;
+    let hasDistinct = false;
+    let hasValues = false;
+    enabledExpSorted.forEach(code => {
+      const num = row._node?._sums?.[code] ?? 0;
+      if (Number.isNaN(num)) {
+        hasValues = true;
+      }
+      else if (num > 0) {
+        total += num;
+        hasValues = true;
+      }
+      const codeIdx = enabledExpSorted.indexOf(code) + 2;
+      if (row._node?._distinctFlags?.[code] || (itemCount[codeIdx] > 1 && num > 0)) {
+        hasDistinct = true;
+      }
+    });
+    tds[1].classList.remove("distinct");
+    if (!hasVisibleSub && hasValues) {
+      tds[1].textContent = total > 0 ? total : "?";
+      if (hasDistinct) {
+        tds[1].classList.add("distinct");
+      }
+    }
+    else {
+      tds[1].textContent = "";
+    }
+
+    for (let colIdx = 2; colIdx < tds.length; colIdx++) {
       tds[colIdx].classList.remove("distinct");
-      const code = enabledExpSorted[colIdx - 1];
+      const code = enabledExpSorted[colIdx - 2];
       if (!hasVisibleSub) {
         // unterste sichtbare Ebene -> zeige Summe (aus node._sums)
         const node = row._node;
@@ -2473,11 +2535,17 @@ function renderTable(){
         elem.querySelector("td").click();
       }
     });
-  }
+  };
   headRow.appendChild(thName);
+
+  // Gesamt-Spalte
+  const thTotal = document.createElement("th");
+  thTotal.textContent = "Gesamt";
+  headRow.appendChild(thTotal);
+
   // Spalten pro Erweiterung (Jahres-sortiert)
   expansions.slice().filter(e => enabledExpSorted.includes(e.code))
-    .sort((a,b)=>(a.year == b.year ? a.code.localeCompare(b.code) : a.year - b.year))
+    .sort((a,b) => (a.year == b.year ? a.code.localeCompare(b.code) : a.year - b.year))
     .forEach(exp => {
       const th = document.createElement("th");
       th.textContent = `${codeMap[exp.code]} (${exp.year == Number.MAX_VALUE ? "–" : exp.year})`;
