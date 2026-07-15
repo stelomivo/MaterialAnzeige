@@ -6,118 +6,210 @@
 <title>MaterialAnzeige</title>
 <style>
 /* Grundlayout / Farben (pergament / braun) */
+html, body {
+  overscroll-behavior: none;
+}
 body {
-  margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
   background: #f7efe0;
   color: #4b3f2f;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  margin: 0;
   padding: 12px;
 }
-.wrapper { max-width: 980px; margin: 0 auto; }
+.wrapper {
+  margin: 0 auto;
+  max-width: 980px;
+}
 
 /* Suchfeld */
 input[type="text"]{
-  width:100%;
-  padding:8px;
-  margin:6px 0 12px 0;
-  border-radius:6px;
-  border:1px solid #d7c4a3;
-  background:#fff8f0;
-  box-sizing:border-box;
-  font-size:1rem;
+  background: #fff8f0;
+  border: 1px solid #d7c4a3;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 1rem;
+  margin: 6px 0 12px 0;
+  padding: 8px;
+  width: 100%;
 }
 input[type="text"]:focus{
-  outline:none;
-  border:2px solid #a57c52;  /* brauner Rahmen beim Fokus */
-  padding:7px;               /* kompensiert die Border so die Größe gleich bleibt */
-  box-sizing:border-box;
+  border: 2px solid #a57c52;
+  box-sizing: border-box;
+  outline: none;
+  padding: 7px; /* kompensiert die Border so die Größe gleich bleibt */
 }
 
 /* Erweiterungs-Checkboxen */
-.checkbox-group { margin-bottom:12px; }
-.checkbox-group-name { font-weight:600; color:#5d4037; margin-bottom:6px; }
-.checkbox-inline {
-  display:inline-block;
-  margin-right:8px;
-  padding:4px 6px;
-  border-radius:6px;
-  background:#fbf4e6;
-  cursor:pointer;
-  color:#4b3f2f;
+.checkbox-group {
+  margin-bottom: 12px;
 }
-.checkbox-inline input[type="button"] { font-family: inherit !important; width: 4.25em; }
-.checkbox-inline input[type="checkbox"] { accent-color:#a57c52; margin-right:6px; }
+.checkbox-group-name {
+  color: #5d4037;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.checkbox-inline {
+  background: #fbf4e6;
+  border-radius: 6px;
+  color: #4b3f2f;
+  cursor: pointer;
+  display: inline-block;
+  margin-right: 8px;
+  padding: 4px 6px;
+}
+.checkbox-inline input[type="button"] {
+  font-family: inherit !important;
+  width: 4.25em;
+}
+.checkbox-inline input[type="checkbox"] {
+  accent-color: #a57c52;
+  margin-right: 6px;
+}
 
 /* Tabelle */
+.table-container {
+  -ms-overflow-style: none;
+  background: #fff8f0;
+  border: 2px solid #a57c52;
+  border-radius: 8px 8px 0 0;
+  max-height: 90vh;
+  overflow: scroll;
+  scrollbar-width: none; 
+}
 table {
-  width:100%;
-  border-collapse:separate;
-  border-spacing:0;
-  background:#fff8f0;
-  border:2px solid #a57c52;
-  border-radius:8px 8px 0 0;
-  overflow:scroll;
-  display:block;
+  border-collapse: separate;
+  border-spacing: 0;
+  display: block;
+  width: 100%;
 }
 thead th {
-  position:sticky;
-  top:0;
-  background:#a57c52;
-  color:white;
-  padding:10px 12px;
-  text-align:center;
-  font-weight:600;
-  border-bottom:2px solid #a57c52;
+  background: #a57c52;
+  border-bottom: 2px solid #a57c52;
+  color: white;
+  font-weight: 600;
+  padding: 10px 12px;
+  position: sticky;
+  text-align: center;
+  top: 0;
 }
 thead th:first-child {
   cursor: pointer;
 }
-tbody td, thead th { padding:8px 12px; border-bottom:1px solid #e8dcc1; text-align:center; } 
-tbody td:first-child, thead th:first-child { text-align:left; width:100%; }
-tbody td:nth-child(2) { font-weight:550; }
-tbody td.distinct::after { content:"*"; }
-tbody td.distinct::before { content:"*"; color:transparent; }
-tbody tr:nth-child(even) { background:#fbf3e9; }
-#material-table tbody tr:hover { background:#f0e0c8; } /* gesamte Zeile beim Hover */
-.category { font-weight:700; cursor:pointer; }
-.item-row { }
+tbody td, thead th {
+  border-bottom: 1px solid #e8dcc1;
+  padding: 8px 12px;
+  text-align: center;
+} 
+tbody td:first-child, thead th:first-child {
+  text-align: left;
+  width: 100%;
+}
+tbody td:nth-child(2) {
+  font-weight: 550;
+}
+tbody td.distinct::after {
+  content: "*";
+}
+tbody td.distinct::before {
+  content: "*";
+  color: transparent;
+}
+tbody tr:nth-child(even) {
+  background: #fbf3e9;
+}
+#material-table tbody tr:hover {
+  background: #f0e0c8;
+}
+.category {
+  cursor: pointer;
+  font-weight: 700;
+}
 
 #overlay {
-  display:none;
-  position:fixed;
-  inset:0;
-  background:rgba(75,63,47,0.45);
-  justify-content:center;
-  align-items:center;
-  z-index:9999;
+  align-items: center;
+  background: rgba(75,63,47,0.45);
+  display: none;
+  inset: 0;
+  justify-content: center;
+  position: fixed;
+  z-index: 9999;
 }
 #overlay-content {
-  background:#fff8f0;
-  padding:18px;
-  border-radius:10px;
-  width:min(680px,95%);
-  max-height:90%;
-  overflow:auto;
-  position:relative;
-  box-shadow:0 8px 28px rgba(75,63,47,0.25);
+  background: #fff8f0;
+  border-radius: 10px;
+  box-shadow: 0 8px 28px rgba(75,63,47,0.25);
+  max-height: 90%;
+  overflow: auto;
+  padding: 18px;
+  position: relative;
+  width: min(680px,95%);
 }
-#overlay-close { position:absolute; top:10px; right:10px; background:none; border:0; font-size:18px; color:#5d4037; cursor:pointer; }
-#overlay img { max-width:100%; height:30vh; max-height:60vw; object-fit:contain; display:block; margin:8px auto; border-radius:6px; padding:0, .5em; box-sizing:border-box; }
-.nav-btn { position:absolute; top:50%; transform:translateY(-50%); background:none; border:0; font-size:24px; cursor:pointer; color:#a57c52; }
-.nav-left { left:12px; } .nav-right { right:12px; }
-#overlay table { width:100%; margin-top:10px; border:1px solid #e5d7b7; border-radius:6px; overflow:hidden; }
-#overlay table th { background:#e0cfa1; color:#4b3f2f; padding:6px 8px; text-align:left; }
-#overlay table td { background:#fdf1dc; padding:6px 8px; }
+#overlay-close {
+  background: none;
+  border: 0;
+  color: #5d4037;
+  cursor: pointer;
+  font-size: 18px;
+  position: absolute;
+  right: 10px;
+  top: 10px;
+}
+#overlay img {
+  border-radius: 6px;
+  box-sizing: border-box;
+  display: block;
+  height: 30vh;
+  margin: 8px auto;
+  max-height: 60vw;
+  max-width: 100%;
+  object-fit: contain;
+  padding: 0, .5em;
+}
+.nav-btn {
+  background: none;
+  border: 0;
+  color: #a57c52;
+  cursor: pointer;
+  font-size: 24px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.nav-left {
+  left: 12px;
+}
+.nav-right {
+  right: 12px;
+}
+#overlay table {
+  border: 1px solid #e5d7b7;
+  border-radius: 6px;
+  margin-top: 10px;
+  overflow: hidden;
+  width: 100%;
+}
+#overlay table th {
+  background: #e0cfa1;
+  color: #4b3f2f;
+  padding: 6px 8px;
+  text-align: left;
+}
+#overlay table td {
+  background: #fdf1dc;
+  padding: 6px 8px;
+}
 </style>
 </head>
 <body>
 <div class="wrapper">
   <div id="expansions"></div>
   <input id="search" type="text" placeholder="Suche ..." />
-  <table id="material-table" role="table" aria-label="Materialkatalog">
-    <thead><tr id="table-head-row"></tr></thead>
-    <tbody id="material-body"></tbody>
-  </table>
+  <div class="table-container"">
+    <table id="material-table" role="table" aria-label="Materialkatalog">
+      <thead><tr id="table-head-row"></tr></thead>
+      <tbody id="material-body"></tbody>
+    </table>
+  </div>
 </div>
 
 <!-- Overlay für Einzelteil -->
@@ -138,6 +230,77 @@ tbody tr:nth-child(even) { background:#fbf3e9; }
     <table id="overlay-props" style="margin-top:10px;"></table>
   </div>
 </div>
+
+<!-- Scrolling für Seite+Tabelle -->
+<script>
+const tableContainer = document.querySelector('.table-container');
+
+document.addEventListener('wheel', (e) => {
+  if (!tableContainer) return;
+
+  // Horizontales Scrollen nicht anfassen!
+  if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+    return;
+  }
+
+  e.preventDefault();
+
+  let delta = e.deltaY;
+
+  const bodyMax =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  const bodyPos = window.scrollY;
+
+  const tableMax =
+    tableContainer.scrollHeight - tableContainer.clientHeight;
+
+
+  // Nach unten
+  if (delta > 0) {
+
+    // Erst Body
+    const bodyRemaining = bodyMax - bodyPos;
+
+    if (bodyRemaining > 0) {
+      const move = Math.min(delta, bodyRemaining);
+      window.scrollBy(0, move);
+      delta -= move;
+    }
+
+    // Dann Tabelle
+    if (delta > 0) {
+      const tableRemaining = tableMax - tableContainer.scrollTop;
+      const move = Math.min(delta, tableRemaining);
+      tableContainer.scrollTop += move;
+    }
+  }
+
+
+  // Nach oben
+  else if (delta < 0) {
+
+    delta = -delta;
+
+    // Erst Tabelle
+    const tableAvailable = tableContainer.scrollTop;
+
+    if (tableAvailable > 0) {
+      const move = Math.min(delta, tableAvailable);
+      tableContainer.scrollTop -= move;
+      delta -= move;
+    }
+
+    // Dann Body
+    if (delta > 0) {
+      const bodyAvailable = window.scrollY;
+      const move = Math.min(delta, bodyAvailable);
+      window.scrollBy(0, -move);
+    }
+  }
+
+}, { passive: false, capture: true });
+</script>
 
 <script>
 // ==================== Daten ====================
@@ -2290,6 +2453,8 @@ function buildTree(obj, level = 0, parentId = "root", enabledExp = [], parentPat
           tdTotal.classList.add("distinct");
         }
       }
+      tdItem.style.cursor = (Number.isNaN(total) || total > 0) ? "pointer" : "default";
+      tdItem.onclick = (e) => { if (Number.isNaN(total) || total > 0) { e.stopPropagation(); showOverlay(item, firstCode); } };
       tdTotal.style.cursor = (Number.isNaN(total) || total > 0) ? "pointer" : "default";
       tdTotal.onclick = (e) => { if (Number.isNaN(total) || total > 0) { e.stopPropagation(); showOverlay(item, firstCode); } };
       trItem.appendChild(tdTotal);
