@@ -2267,7 +2267,11 @@ function buildTree(obj, level = 0, parentId = "root", enabledExp = [], parentPat
       let total = 0;
       let hasDistinct = false;
       let hasVisibleValue = false;
+      let firstCode = null;
       enabledExp.forEach(code => {
+        if(!firstCode){
+          firstCode = code;
+        }
         const val = item.counts[code] ?? 0;
         if (Number.isNaN(val)) {
           hasVisibleValue = true;
@@ -2286,6 +2290,8 @@ function buildTree(obj, level = 0, parentId = "root", enabledExp = [], parentPat
           tdTotal.classList.add("distinct");
         }
       }
+      tdTotal.style.cursor = (Number.isNaN(total) || total > 0) ? "pointer" : "default";
+      tdTotal.onclick = (e) => { if (Number.isNaN(total) || total > 0) { e.stopPropagation(); showOverlay(item, firstCode); } };
       trItem.appendChild(tdTotal);
 
       enabledExp.forEach(code => {
