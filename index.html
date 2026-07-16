@@ -963,9 +963,9 @@ const nestedItems = {
           itemDefault({ name: "„Tulgorischer Handel“", counts: { AG: 1 }, images: { AG: { caption: "„Tulgorischer Handel“" } } }),
         ],
         "Checkliste" : [
-          itemDefault({ name: "Checkliste", counts: { BiBo: 1, DLvA: 1 }, images: { BiBo: { src: noImage }, DLvA: { src: noImage } } }),
+          itemDefault({ name: "Checkliste", counts: { BiBo: 1, DLvA: 1 } }),
           itemDefault({ name: "Checkliste („Das ferne Land“)", counts: { DfL: 1 }, images: { DfL: { src: "Bilder/Checkliste_DfL.png", caption: "Checkliste für die Legenden 3 bis 6" } } }),
-          itemDefault({ name: "Checkliste („Die ewige Kälte“)", counts: { DeK: 1 }, images: { DeK: { src: noImage, caption: "Checkliste" } } }),
+          itemDefault({ name: "Checkliste („Die ewige Kälte“)", counts: { DeK: 1 }, images: { DeK: { src: "Bilder/Checkliste_DeK.png", caption: "Checkliste" } } }),
           itemDefault({ name: "Checkliste „Die verschollenen Legenden – Alte Geister“", counts: { AG: 1 }, images: { AG: { src: "Bilder/Checkliste_AG.png", caption: "Checkliste Die Verschollenen Legenden „Alte Geister“" } } }),
           itemDefault({ name: "Checkliste „Graues Gebirge“", counts: { DlH: 1 }, images: { DlH: { src: "Bilder/Checkliste_DlH.png", caption: "„Checkliste Graues Gebirge“" } } }),
           itemDefault({ name: "Checkliste „Nord-Spielplan“", counts: { DRidN: 1 }, images: { DRidN: { src: "Bilder/Checkliste_Norden.png", caption: "„Checkliste Nord-Spielplan“" } } }),
@@ -1686,9 +1686,9 @@ const nestedItems = {
         itemDefault({ name: "Schattenplättchen", counts: { DZ: 8 } }),
       ],
       "Felsenplättchen" : [
-        itemDefault({ name: "Felsenplättchen (3)", counts: { DfL: 1 }, images: { DfL: { src: "Bilder/Felsenplaettchen_2.png", caption: "Felsenplättchen" } } }),
-        itemDefault({ name: "Felsenplättchen (4)", counts: { DfL: 1 }, images: { DfL: { src: "Bilder/Felsenplaettchen_2.png", caption: "Felsenplättchen" } } }),
-        itemDefault({ name: "Felsenplättchen (6)", counts: { DfL: 1 }, images: { DfL: { src: "Bilder/Felsenplaettchen_2.png", caption: "Felsenplättchen" } } }),
+        itemDefault({ name: "Felsenplättchen (3)", counts: { DfL: 1 }, images: { DfL: { src: "Bilder/Felsenplaettchen.png", caption: "Felsenplättchen" } } }),
+        itemDefault({ name: "Felsenplättchen (4)", counts: { DfL: 1 }, images: { DfL: { src: "Bilder/Felsenplaettchen.png", caption: "Felsenplättchen" } } }),
+        itemDefault({ name: "Felsenplättchen (6)", counts: { DfL: 1 }, images: { DfL: { src: "Bilder/Felsenplaettchen.png", caption: "Felsenplättchen" } } }),
       ],
       "Feuerplättchen" : [
         itemDefault({ name: "Feuerplättchen", counts: { AG: 4 }, images: { AG: { src: "Bilder/Feuerplaettchen_AG.png" } } }),
@@ -2001,8 +2001,8 @@ const nestedItems = {
       "Kreaturenleiste" : [
         itemDefault({ name: "Kreaturenleiste (5 Helden)", counts: { NH: 1 }, images: { NH: { src: "Bilder/Kreaturenleisten.png", caption: "Kreaturenleisten" } } }),
         itemDefault({ name: "Kreaturenleiste (6 Helden)", counts: { NH: 1 }, images: { NH: { src: "Bilder/Kreaturenleisten.png", caption: "Kreaturenleisten" } } }),
-        itemDefault({ name: "Kreaturenleiste („Nord-Spielplan“, 5 Helden)", counts: { DRidN: 1 }, images: { DRidN: { caption: "Kreaturenleiste für 5 Helden" } } }),
-        itemDefault({ name: "Kreaturenleiste („Nord-Spielplan“, 6 Helden)", counts: { DRidN: 1 }, images: { DRidN: { caption: "Kreaturenleiste für 6 Helden" } } }),
+        itemDefault({ name: "Kreaturenleiste („Nord-Spielplan“, 5 Helden)", counts: { DRidN: 1 }, images: { DRidN: { src: "Bilder/Kreaturenleiste_5_Helden.png", caption: "Kreaturenleiste für 5 Helden" } } }),
+        itemDefault({ name: "Kreaturenleiste („Nord-Spielplan“, 6 Helden)", counts: { DRidN: 1 }, images: { DRidN: { src: "Bilder/Kreaturenleiste_6_Helden.png", caption: "Kreaturenleiste für 6 Helden" } } }),
       ],
       "Sonderteil" : [
         itemDefault({ name: "Brennender Wald", counts: { AJGadS: 1 } }),
@@ -2431,6 +2431,7 @@ function buildTree(obj, level = 0, parentId = "root", enabledExp = [], parentPat
       let hasDistinct = false;
       let hasVisibleValue = false;
       let firstCode = null;
+      let imgFound = false;
       enabledExp.forEach(code => {
         if(!firstCode){
           firstCode = code;
@@ -2442,6 +2443,11 @@ function buildTree(obj, level = 0, parentId = "root", enabledExp = [], parentPat
         else if (val > 0) {
           total += val;
           hasVisibleValue = true;
+          if((!imgFound) && !(item.images.hasOwnProperty(code) && (item.images[code].src == noImage))){
+            // Nimm nicht den ersten Code, sondern den ersten mit verfügbarem Bild.
+            firstCode = code;
+            imgFound = true;
+          }
         }
         if (item.distinct[code]) {
           hasDistinct = true;
