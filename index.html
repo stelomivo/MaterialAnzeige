@@ -330,15 +330,17 @@ const expansions = [
   { id: "tdfl", group: "sonstiges Material", code: "TdfL", name: "Die Trolle des Fernen Landes", year: 2026 },
   { id: "bm", group: "sonstiges Material", code: "BM", name: "Bonus-Material", year: Number.MAX_VALUE },
   { id: "bmaj", group: "sonstiges Material", code: "BMAJ", name: "Bonus-Material (Andor Junior)", year: Number.MAX_VALUE },
+  { id: "bmfk", group: "sonstiges Material", code: "BMFK", name: "Bonus-Material für Fan-Kreationen", year: Number.MAX_VALUE },
   { id: "aoh", group: "App", code: "AoH", name: "Adventures of Hadria", year: 2017 },
   { id: "gdk", group: "App", code: "GdK", name: "Das Geheimnis des Königs", year: 2019 },
   { id: "hae", group: "App", code: "HaE", name: "Herz aus Eis", year: 2023 },
   { id: "adh", group: "Fan-Erweiterung", code: "AdH", name: "Ära der Händler", year: 2014 },
-];
+].filter(exp => (document.URL.includes('?private') || (exp.group != "Fan-Erweiterung")));
 const codeMap = Object.fromEntries(expansions.map(exp => [exp.code, exp.code]));
 codeMap.AdH = "ÄdH";
 codeMap.AJGadS = "AJ GadS";
 codeMap.BMAJ = "BM AJ";
+codeMap.BMFK = "BM FK";
 codeMap.CuT = "C&T";
 codeMap.SQDP = "SQ DP";
 
@@ -787,6 +789,7 @@ const nestedItems = {
           ],        
         },
         "Wolf" : [
+          itemDefault({ name: "Mondwolf", counts: { BMFK: 1 } }),
           itemDefault({ name: "Wolf (graues Fell)", counts: { StSch: 2 }, images: { StSch: { src: "Bilder/Woelfe.png", caption: "Wölfe" } } }),
           itemDefault({ name: "Wolf (schwarzes Fell)", alt: ["Leitwolf", "Lonas"], counts: { StSch: 1 }, images: { StSch: { src: "Bilder/Woelfe.png", caption: "Wölfe" } } }),
         ],
@@ -798,6 +801,9 @@ const nestedItems = {
           itemDefault({ name: "Bleicher König", alt: ["Ken Dorr"], counts: { DlH: 1 } }),
           itemDefault({ name: "Brut und Hella", counts: { FvA: 1 } }),
           itemDefault({ name: "Büffelmonster", alt: ["Tranuk"], counts: { DfL: 1 } }),
+          itemDefault({ name: "Canthra", alt: ["Dämonin aus der Unterwelt"], counts: { BMFK: 1 } }),
+          itemDefault({ name: "Dschinn", counts: { BMFK: 1 } }),
+          itemDefault({ name: "Du-Bra", counts: { BMFK: 1 }, images: { BMFK: { src: noImage }} }),
           itemDefault({ name: "Dunkler Magier", alt: ["Varkur"], counts: { BiBo: 1, DLvA: 1 }, images: { BiBo: { src: "Bilder/Dunkler_Magier_Varkur.png" }, DLvA: { src: "Bilder/Dunkler_Magier_Varkur.png" } } }),
           itemDefault({ name: "Eiserner König", counts: { FvA: 1 } }),
           itemDefault({ name: "Fahrende Händlerin", alt: ["Helea"], counts: { DfL: 1 } }),
@@ -817,6 +823,7 @@ const nestedItems = {
           itemDefault({ name: "Hexe", alt: ["Reka"], counts: { BiBo: 1, DLvA: 1, GdK: 1 }, images: { GdK: { src: "Bilder/App/Reka.png", caption: "Reka" } } }),
           itemDefault({ name: "Hildorf", alt: ["Schmied"], counts: { GdK: 1 }, images: { GdK: { src: "Bilder/App/Hildorf.png" } } }),
           itemDefault({ name: "Hraak", counts: { FvA: 1 } }),
+          itemDefault({ name: "Hydra", counts: { BMFK: 1 } }),
           itemDefault({ name: "Irja", alt: ["Nixe"], counts: { DRidN: 1 }, images: { DRidN: { src: "Bilder/besondere_Figuren.png", caption: "besondere Figuren" } } }),
           itemDefault({ name: "Ken Dorr", alt: ["Dieb"], counts: { StSch: 1 } }),
           itemDefault({ name: "Kenvilar", counts: { DRidN: 1 } }),
@@ -829,8 +836,9 @@ const nestedItems = {
           itemDefault({ name: "Meres", alt: ["Hexer"], counts: { AG: 1 } }),
           itemDefault({ name: "Merrik", alt: ["Kartograph"], counts: { DH: 1, DRidN: 1, StSch: 1 }, images: { DH: { src: "Bilder/Merrik_DH.png" }, StSch: { src: "Bilder/Merrik_StSch.png" } } }),
           itemDefault({ name: "Mondseehexe", counts: { KdA: 1 } }),
-          itemDefault({ name: "Muttersporne", counts: { DfL: 1 } }),
+          itemDefault({ name: "Muttersporne", alt: ["Riesensporne", "Riesenspinne", "Verbeia"], counts: { DfL: 1, BMFK: 1 }, images: { BMFK: { src: "Bilder/Riesensporne.png", caption: "Riesensporne Verbeia" } } }),
           itemDefault({ name: "Myrk", counts: { DeK: 1 } }),
+          itemDefault({ name: "Nachtwandlerin", counts: { BMFK: 1 }, images: { BMFK: { src: noImage } } }),
           itemDefault({ name: "Nomion", counts: { DlH: 1 } }),
           itemDefault({ name: "Orweyn", alt: ["Gestalt"], counts: { DeK: 1, DfL: 1 }, images: { DeK: { src: "Bilder/Gestalt.png", caption: "Gestalt" } } }),
           itemDefault({ name: "Pferd", counts: { AdH: 3 } }),
@@ -841,9 +849,11 @@ const nestedItems = {
           itemDefault({ name: "Schatten", counts: { DZ: 1 }, images: { DZ: { src: "Bilder/Schatten_DZ.png" } } }),
           itemDefault({ name: "Schattenhäuptling", counts: { KdA: 1 } }),
           itemDefault({ name: "Schildzwerge", counts: { BiBo: 1, DLvA: 1, GdK: 1, HaE: 2 }, images: { GdK: { src: "Bilder/App/Schildzwerge.png" }, HaE: { src: "Bilder/App/Schildzwerge.png" } } }),
+          itemDefault({ name: "Schneemonster", alt: ["Groov"], counts: { BMFK: 1 } }),
           itemDefault({ name: "Schwarze Kogge", counts: { BM: 1 } }),
           itemDefault({ name: "Schwarzer Ritter", counts: { GdK: 1 }, images: { GdK: { src: "Bilder/App/Schwarzer_Ritter.png" } } }),
-          itemDefault({ name: "Schwarzes Einhorn", counts: { DZ: 1 } }),
+          itemDefault({ name: "Schwarzes Einhorn", counts: { BMFK: 2, DZ: 1 }, images: { BMFK: { src: "Bilder/Schwarzes_Einhorn_StSch.png" } } }),
+          itemDefault({ name: "Seelensammler", counts: { BMFK: 1 } }),
           itemDefault({ name: "Seeriese", counts: { DRidN: 1 } }),
           itemDefault({ name: "Shan", counts: { DZ: 1 } }),
           itemDefault({ name: "Shron", counts: { AG: 1, DeK: 1 }, images: { DeK: { src: "Bilder/Shron_DeK.png" } } }),
@@ -864,20 +874,35 @@ const nestedItems = {
           itemDefault({ name: "Wassergeist", counts: { BiBo: 1, NH: 1 }, images: { BiBo: { src: "Bilder/Wassergeist_BiBo.png" } } }),
           itemDefault({ name: "Qurun", counts: { DRidN: 1 } }),
           itemDefault({ name: "Zauberer des Feuers", counts: { DRidN: 1 } }),
+          itemDefault({ name: "Zeitformer", counts: { BMFK: 1 } }),
+          itemDefault({ name: "Zeitmagier", alt: ["Chronos"], counts: { BMFK: 1 } }),
         ],
         "Drache" : [
           itemDefault({ name: "Drache", alt: ["Tarok"], counts: { AJ: 1, BiBo: 1, DLvA: 1 }, images: { AJ: { src: "Bilder/Drache_AJ.png" } } }),
-          itemDefault({ name: "Eisdrache", alt: ["Lódrak"], counts: { BM: 1 } }),
+          itemDefault({ name: "Eisdrache", alt: ["Lódrak"], counts: { BMFK: 1 } }),
+          itemDefault({ name: "Schattendrache", counts: { BMFK: 1 }, images: { BMFK: { src: noImage } } }),
+          itemDefault({ name: "Skelettdrache", alt: ["Tarok"], counts: { BMFK: 1 } }),
         ],
         "drei Schwestern" : [
           itemDefault({ name: "Schwester", counts: { FvA: 1 }, images: { FvA: { src: "Bilder/Schwester_1.png" } } }),
           itemDefault({ name: "Schwester", counts: { FvA: 1 }, images: { FvA: { src: "Bilder/Schwester_2.png" } } }),
           itemDefault({ name: "Schwester", counts: { FvA: 1 }, images: { FvA: { src: "Bilder/Schwester_3.png" } } }),
         ],
+        "Erdwurm" : [
+          itemDefault({ name: "Teil I", alt: ["Schlund"], counts: { BMFK: 1 }, images: { BMFK: { src: "Bilder/Erdwurm.png", caption: "Erdwurm" } } }),
+          itemDefault({ name: "Teil II", alt: ["Mittelteil"], counts: { BMFK: 1 }, images: { BMFK: { src: "Bilder/Erdwurm.png", caption: "Erdwurm" } } }),
+          itemDefault({ name: "Teil III", alt: ["Mittelteil"], counts: { BMFK: 1 }, images: { BMFK: { src: "Bilder/Erdwurm.png", caption: "Erdwurm" } } }),
+          itemDefault({ name: "Teil IV", alt: ["Schwanz"], counts: { BMFK: 1 }, images: { BMFK: { src: "Bilder/Erdwurm.png", caption: "Erdwurm" } } }),
+        ],
         "Geist" : [
           itemDefault({ name: "Geist (Blume)", alt: ["Thereyn"], counts: { DfL: 1 }, images: { DfL: { src: "Bilder/Geist.png", caption: "Geist" } } }),
           itemDefault({ name: "Geist (Hammer)", alt: ["Pareas"], counts: { DfL: 1 }, images: { DfL: { src: "Bilder/Geist.png", caption: "Geist" } } }),
           itemDefault({ name: "Geist (Laute)", alt: ["Guneas"], counts: { DfL: 1 }, images: { DfL: { src: "Bilder/Geist.png", caption: "Geist" } } }),
+        ],
+        "Schildschwestern" : [
+          itemDefault({ name: "Schildschwester", counts: { BMFK: 1 }, images: { BMFK: { src: "Bilder/Schildschwester_1.png" } } }),
+          itemDefault({ name: "Schildschwester", counts: { BMFK: 1 }, images: { BMFK: { src: "Bilder/Schildschwester_2.png" } } }),
+          itemDefault({ name: "Schildschwester", counts: { BMFK: 1 }, images: { BMFK: { src: "Bilder/Schildschwester_3.png" } } }),
         ],
         "Schwarzer Herold" : [
           itemDefault({ name: "Schwarzer Herold", counts: { BB: 1, BiBo: 1 }, images: { BiBo: { src: "Bilder/Schwarzer_Herold_BiBo.png" } } }),
@@ -938,29 +963,10 @@ const nestedItems = {
       },
       "Legendenkarte etc." : {
         "" : [
-          itemDefault({ name: "„Arbaks und Rietgrasblüten“", counts: { AG: "2*" }, images: { AG: { caption: "„Arbaks und Rietgrasblüten“" } } }),
           itemDefault({ name: "„Benötigtes Material aus dem Grundspiel“", counts: { DRidN: 1 }, images: { DRidN: { caption: "„Benötigtes Material aus dem Grundspiel“" } } }),
-          itemDefault({ name: "„Der Bannkreis von Choranat“", counts: { MH: 1 }, images: { MH: { caption: "„Der Bannkreis von Choranat“" } } }),
-          itemDefault({ name: "„Der Feuertakuri“", counts: { MH: 1 }, images: { MH: { src: noImage, caption: "„Der Feuertakuri“" } } }),
-          itemDefault({ name: "„Der Knochen-Golem“", counts: { DH: 1 }, images: { DH: { src: noImage, caption: "„Der Knochen-Golem“" } } }),
-          itemDefault({ name: "„Der Steppennomade“", counts: { MH: 1 }, images: { MH: { src: noImage, caption: "„Der Steppennomade“" } } }),
           itemDefault({ name: "„Die Goldenen Schilde“", counts: { DlH: 1 }, images: { DlH: { caption: "„Die Goldenen Schilde“" } } }),
-          itemDefault({ name: "„Die Kälte“", counts: { MH: 1 }, images: { MH: { src: noImage, caption: "„Die Kälte“" } } }),
-          itemDefault({ name: "„Die Macht der Runen“", counts: { MH: 1 }, images: { MH: { src: noImage, caption: "„Die Macht der Runen“" } } }),
-          itemDefault({ name: "„Die Magischen Pulver“", counts: { MH: 1 }, images: { MH: { src: noImage, caption: "„Die Magischen Pulver“" } } }),
-          itemDefault({ name: "„Die Mondbeeren“", counts: { MH: 1 }, images: { MH: { src: noImage, caption: "„Die Mondbeeren“" } } }),
-          itemDefault({ name: "„Die Sporne“", counts: { DH: "2*" }, images: { DH: { src: "Bilder/Die_Sporne_1.png", caption: "„Die Sporne“" } } }),
-          itemDefault({ name: "„Gaben der Schildzwerge“", counts: { DZ: 1 }, images: { DZ: { caption: "„Gaben der Schildzwerge“" } } }),
-          itemDefault({ name: "Gegnerkarte", counts: { SQDP: 1 } }),
           itemDefault({ name: "„Große Kräuterkunde“", counts: { DeK: 4 }, images: { DeK: { src: noImage, caption: "„Große Kräuterkunde“" } } }),
-          itemDefault({ name: "„Hautwandler in Bärengestalt“", counts: { DH: 1 }, images: { DH: { src: noImage, caption: "„Hautwandler in Bärengestalt“" } } }),
-          itemDefault({ name: "Heldenkarte", counts: { SQDP: 1 } }),
-          itemDefault({ name: "Intro", counts: { GdK: "3*", HaE: "3*" }, images: { GdK: { src: noImage }, HaE: { src: noImage, caption: "Intro - Herz aus Eis" } } }),
-          itemDefault({ name: "„Marun, die Tapfere“", counts: { DH: 1 }, images: { DH: { src: noImage, caption: "„Marun, die Tapfere“" } } }),
-          itemDefault({ name: "Outro", counts: { GdK: "7*", HaE: "3*" }, images: { GdK: { src: noImage }, HaE: { src: noImage, caption: "Outro - Herz aus Eis" } } }),
           itemDefault({ name: "„Regelanpassungen für 5–6 Spieler für die Legenden 13–17“", counts: { MH: 1 }, images: { MH: { src: noImage, caption: "„Regelanpassungen für 5–6 Spieler für die Legenden 13–17“" } } }),
-          itemDefault({ name: "Regelkarte „Der Dunkle Magier“", counts: { BM: 1 }, images: { BM: { src: noImage } } }),
-          itemDefault({ name: "„Tulgorischer Handel“", counts: { AG: 1 }, images: { AG: { caption: "„Tulgorischer Handel“" } } }),
         ],
         "Checkliste" : [
           itemDefault({ name: "Checkliste", counts: { BiBo: 1, DLvA: 1 } }),
@@ -969,6 +975,10 @@ const nestedItems = {
           itemDefault({ name: "Checkliste „Die verschollenen Legenden – Alte Geister“", counts: { AG: 1 }, images: { AG: { src: "Bilder/Checkliste_AG.png", caption: "Checkliste Die Verschollenen Legenden „Alte Geister“" } } }),
           itemDefault({ name: "Checkliste „Graues Gebirge“", counts: { DlH: 1 }, images: { DlH: { src: "Bilder/Checkliste_DlH.png", caption: "„Checkliste Graues Gebirge“" } } }),
           itemDefault({ name: "Checkliste „Nord-Spielplan“", counts: { DRidN: 1 }, images: { DRidN: { src: "Bilder/Checkliste_Norden.png", caption: "„Checkliste Nord-Spielplan“" } } }),
+        ],
+        "Heldenkarte etc." : [
+          itemDefault({ name: "Gegnerkarte", counts: { SQDP: 1 } }),
+          itemDefault({ name: "Heldenkarte", counts: { SQDP: 1 } }),
         ],
         "Legendenkarte" : {
           "" : [
@@ -1024,6 +1034,8 @@ const nestedItems = {
             itemLegendCard({ counts: { DfL: "16*" } }, 7, "Der Büffel, die Schlange und der Greif"),
           ],
           "Legende („Das Geheimnis des Königs“)" : [
+            itemDefault({ name: "Intro", counts: { GdK: "3*", HaE: "3*" }, images: { GdK: { src: noImage }, HaE: { src: noImage, caption: "Intro - Herz aus Eis" } } }),
+            itemDefault({ name: "Outro", counts: { GdK: "7*", HaE: "3*" }, images: { GdK: { src: noImage }, HaE: { src: noImage, caption: "Outro - Herz aus Eis" } } }),
             itemLegendCard({ counts: { GdK: "23*" } }, 0, "Tutorial-Legende"),
             itemLegendCard({ counts: { GdK: "10*" } }, 1, "Die große Jagd"),
             itemLegendCard({ counts: { GdK: "11*" } }, 2, "Die Hilfe der Hexe"),
@@ -1060,6 +1072,27 @@ const nestedItems = {
             itemLegendCard({ counts: { HaE: "16*" } }, 3, "Herz aus Eis"),
           ],
         },
+        "Regelkarte (Held)" : [
+          itemDefault({ name: "„Der Feuertakuri“", counts: { MH: 1 }, images: { MH: { src: noImage } } }),
+          itemDefault({ name: "„Der Knochen-Golem“", counts: { DH: 1 }, images: { DH: { src: noImage } } }),
+          itemDefault({ name: "„Der Steppennomade“", counts: { MH: 1 }, images: { MH: { src: noImage } } }),
+          itemDefault({ name: "„Die Kälte“", counts: { MH: 1 }, images: { MH: { src: noImage } } }),
+          itemDefault({ name: "„Die Macht der Runen“", counts: { MH: 1 }, images: { MH: { src: noImage } } }),
+          itemDefault({ name: "„Die Magischen Pulver“", counts: { MH: 1 }, images: { MH: { src: noImage } } }),
+          itemDefault({ name: "„Hautwandler in Bärengestalt“", counts: { DH: 1 }, images: { DH: { src: noImage } } }),
+          itemDefault({ name: "Regelkarte „Der Dunkle Magier“", counts: { BM: 1 }, images: { BM: { src: noImage } } }),
+        ],
+        "Regelkarte (Spiel)" : [
+          itemDefault({ name: "„Arbaks und Rietgrasblüten“", counts: { AG: "2*" }, images: { AG: { caption: "„Arbaks und Rietgrasblüten“" } } }),
+          itemDefault({ name: "„Gaben der Schildzwerge“", counts: { DZ: 1 }, images: { DZ: { caption: "„Gaben der Schildzwerge“" } } }),
+          itemDefault({ name: "„Tulgorischer Handel“", counts: { AG: 1 }, images: { AG: { caption: "„Tulgorischer Handel“" } } }),
+        ],
+        "Spielvariante" : [
+          itemDefault({ name: "„Der Bannkreis von Choranat“", counts: { MH: 1 }, images: { MH: { caption: "„Der Bannkreis von Choranat“" } } }),
+          itemDefault({ name: "„Die Mondbeeren“", counts: { MH: 1 }, images: { MH: { src: noImage, caption: "„Die Mondbeeren“" } } }),
+          itemDefault({ name: "„Die Sporne“", counts: { DH: "2*" }, images: { DH: { src: "Bilder/Die_Sporne_1.png", caption: "„Die Sporne“" } } }),
+          itemDefault({ name: "„Marun, die Tapfere“", counts: { DH: 1 }, images: { DH: { src: noImage, caption: "„Marun, die Tapfere“" } } }),
+        ],
       },
       "Mini-Erweiterung" : [
         itemDefault({ name: "„Das Chaos“", counts: { BM: 1 } }),
